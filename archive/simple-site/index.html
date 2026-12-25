@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Works | Sonal Sai</title>
+<meta name="description" content="Applications and websites made by Sonal Sai. Pick one to open it.">
+<meta property="og:title" content="My Works | Sonal Sai">
+<meta property="og:description" content="Applications and websites made by Sonal Sai. Pick one to open it.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='14' height='14' rx='4' fill='%23ECB22E'/%3E%3Crect x='18' width='14' height='14' rx='4' fill='%2336C5F0'/%3E%3Crect y='18' width='14' height='14' rx='4' fill='%23E01E5A'/%3E%3Crect x='18' y='18' width='14' height='14' rx='4' fill='%232EB67D'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Archivo-Expanded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Archivo Expanded"; font-weight: 600 700; font-stretch: 125%; font-display: swap; src: url(fonts/Archivo-Expanded.woff2) format("woff2"); }
+@font-face { font-family: Poppins; font-weight: 400; font-display: swap; src: url(fonts/Poppins-Regular.woff2) format("woff2"); }
+@font-face { font-family: Poppins; font-weight: 600; font-display: swap; src: url(fonts/Poppins-SemiBold.woff2) format("woff2"); }
+
+:root { --ink: #2C373C; --soft: #696969; --line: #ECEDEF; }
+/* Frame colours: put one of these names on a work's <li> */
+.sky { --frame: #36C5F0; }
+.amber { --frame: #ECB22E; }
+.raspberry { --frame: #E01E5A; }
+.green { --frame: #2EB67D; }
+.dark { --frame: #2C373C; }
+
+* { box-sizing: border-box; margin: 0; }
+body { background: #fff; color: var(--ink); font: 400 1rem/1.5 Poppins, "Helvetica Neue", Arial, sans-serif; }
+header, main { max-width: 1280px; margin-inline: auto; padding-inline: clamp(20px, 3.2vw, 40px); }
+header { padding-block: 72px 56px; font-size: 1.125rem; }
+main { padding-bottom: 80px; display: grid; gap: 56px; }
+h1, h2 { font-family: "Archivo Expanded", "Helvetica Neue", Arial, sans-serif; }
+h1 { margin-block: 12px; font-size: clamp(3rem, 6vw, 4.5rem); line-height: 1.05; letter-spacing: -.01em; }
+h2 { margin-bottom: 24px; font-size: 2.25rem; font-weight: 600; line-height: 1.12; letter-spacing: -.005em; }
+.name { font-weight: 600; }
+.intro { color: var(--soft); }
+
+ul { padding: 0; list-style: none; display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+li { display: flex; }
+li > * { flex: 1; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; color: inherit; text-decoration: none; box-shadow: 0 1px 2px rgb(44 55 60 / .06); }
+.pic { padding: 32px 32px 0; background: var(--frame); }
+.pic img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 11; object-fit: cover; object-position: top; border-radius: 10px 10px 0 0; background: #F5F6F7; }
+h3 { padding: 20px 24px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
+h3 small { flex-shrink: 0; font-size: .875rem; font-weight: 400; color: var(--soft); }
+a h3::after { content: ""; flex-shrink: 0; width: 20px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232C373C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E"); }
+li p { padding: 4px 24px 24px; color: var(--soft); }
+
+a { transition: box-shadow 160ms ease-out, transform 160ms ease-out; }
+a:hover { box-shadow: 0 12px 32px rgb(44 55 60 / .12), 0 4px 8px rgb(44 55 60 / .06); transform: translateY(-2px); }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { a { transition: none; } a:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="name">Sonal Sai</p>
+  <h1>My Works</h1>
+  <p class="intro">Applications and websites I have made. Pick one to open it.</p>
+</header>
+
+<main>
+
+<!--
+  TO ADD A WORK: copy one <li>…</li> block, then change its link, picture, name and line.
+  Pictures go in the shots folder, 960 × 660 pixels.
+  No link yet? Use <div> instead of <a>, as FunX does.
+-->
+
+<section aria-labelledby="applications">
+<h2 id="applications">Applications</h2>
+<ul>
+
+<li class="amber"><a href="https://xpenflo.vercel.app/">
+  <div class="pic"><img src="shots/xpenflo.webp" alt="" width="960" height="660" fetchpriority="high"></div>
+  <h3>Xpenflo</h3>
+  <p>An expense tracker for Android that works offline.</p>
+</a></li>
+
+<li class="sky"><div>
+  <div class="pic"><img src="shots/funx.webp" alt="" width="960" height="660"></div>
+  <h3>FunX <small>Link coming soon</small></h3>
+  <p>Party games for friends in one room, no internet needed.</p>
+</div></li>
+
+<li class="green"><div>
+  <div class="pic"><img src="shots/myusiq.svg" alt="" width="960" height="660"></div>
+  <h3>MyUsiq <small>Link coming soon</small></h3>
+  <p>A music player for Android, still in progress.</p>
+</div></li>
+
+</ul>
+</section>
+
+<section aria-labelledby="websites">
+<h2 id="websites">Websites</h2>
+<ul>
+
+<li class="green"><a href="https://xlernz.vercel.app">
+  <div class="pic"><img src="shots/xlernz.webp" alt="" width="960" height="660" loading="lazy"></div>
+  <h3>Xlernz</h3>
+  <p>Learn how software really works.</p>
+</a></li>
+
+<li class="amber"><a href="https://hexcuse-me.sonalsai.workers.dev">
+  <div class="pic"><img src="shots/hexcuse-me.webp" alt="" width="960" height="660" loading="lazy"></div>
+  <h3>Hexcuse Me</h3>
+  <p>A three-minute race to steal your friends’ land.</p>
+</a></li>
+
+<li class="sky"><a href="https://gitquest-devlab.vercel.app">
+  <div class="pic"><img src="shots/gitquest.webp" alt="" width="960" height="660" loading="lazy"></div>
+  <h3>GitQuest</h3>
+  <p>Learn Git through guided practice.</p>
+</a></li>
+
+<li class="raspberry"><a href="https://gamehub-home.vercel.app">
+  <div class="pic"><img src="shots/gamehub.webp" alt="" width="960" height="660" loading="lazy"></div>
+  <h3>GameHub</h3>
+  <p>Five multiplayer games to play with friends.</p>
+</a></li>
+
+<li class="dark"><a href="https://devdesk.sonalsai.site">
+  <div class="pic"><img src="shots/devdesk.webp" alt="" width="960" height="660" loading="lazy"></div>
+  <h3>DevDesk</h3>
+  <p>An all-in-one workspace for developers.</p>
+</a></li>
+
+<li class="amber"><a href="https://swift-drop-web.vercel.app">
+  <div class="pic"><img src="shots/swiftdrop.webp" alt="" width="960" height="660" loading="lazy"></div>
+  <h3>SwiftDrop</h3>
+  <p>Send files straight from one browser to another.</p>
+</a></li>
+
+<li class="sky"><a href="https://eaz-note.vercel.app">
+  <div class="pic"><img src="shots/eaznote.webp" alt="" width="960" height="660" loading="lazy"></div>
+  <h3>EazNote</h3>
+  <p>Quick notes that also work offline.</p>
+</a></li>
+
+<li class="raspberry"><a href="https://audio-transcription-nu.vercel.app">
+  <div class="pic"><img src="shots/audio-transcription.webp" alt="" width="960" height="660" loading="lazy"></div>
+  <h3>Audio Transcription</h3>
+  <p>Turns speech into text as you talk.</p>
+</a></li>
+
+<li class="dark"><a href="https://check-weather-saisonal.vercel.app/">
+  <div class="pic"><img src="shots/weather.webp" alt="" width="960" height="660" loading="lazy"></div>
+  <h3>Weather App</h3>
+  <p>Check the current weather in any city.</p>
+</a></li>
+
+<li class="amber"><a href="https://sonalsai-guess-what.vercel.app">
+  <div class="pic"><img src="shots/guess-what.webp" alt="" width="960" height="660" loading="lazy"></div>
+  <h3>Guess What</h3>
+  <p>Solve the mysteries hidden in short stories.</p>
+</a></li>
+
+<li class="green"><a href="https://guess-the-magic-number.vercel.app/">
+  <div class="pic"><img src="shots/guess-the-number.webp" alt="" width="960" height="660" loading="lazy"></div>
+  <h3>Guess The Number</h3>
+  <p>Guess a number from 1 to 15.</p>
+</a></li>
+
+</ul>
+</section>
+
+</main>
+</body>
+</html>
