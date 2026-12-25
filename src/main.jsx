@@ -1,11 +1,10 @@
-import { Component, lazy, Suspense, useState } from 'react'
+import { Component, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { works } from './works'
 import { view, wake } from './view'
 import title from './title.json'
 import './style.css'
 
-const Scene = lazy(() => import('./Scene'))
 const hasWebGL = !!document.createElement('canvas').getContext('webgl2')
 
 // If the 3D part ever fails, the page falls back to flat pictures.
@@ -45,14 +44,17 @@ function Section({ title, phone, flat }) {
 
 function App() {
   const [flat, setFlat] = useState(!hasWebGL)
+  const [Scene, setScene] = useState()
   const [ready, setReady] = useState(false)
   const [hover, setHover] = useState(-1)
   const w = works[hover]
+  // Not lazy/Suspense: React holds those back 300 ms, which shows as a pause before the name moves.
+  useEffect(() => { if (hasWebGL) import('./Scene').then(m => setScene(() => m.default), () => setFlat(true)) }, [])
   return (
     <div className={ready && !flat ? 'ready' : undefined}>
-      {!flat && (
+      {!flat && Scene && (
         <Guard onFail={() => setFlat(true)}>
-          <Suspense><Scene onReady={() => setReady(true)} onHover={setHover} /></Suspense>
+          <Scene onReady={() => setReady(true)} onHover={setHover} />
         </Guard>
       )}
       <header>

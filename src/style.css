@@ -42,6 +42,11 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; }
   li, .websites li, .websites li:nth-child(-n+2) { grid-column: span 6; }
   main { gap: 64px; }
 }
+/* Fades in while the 3D gets ready. Opacity only: the 3D name measures this one's position. */
+@media (prefers-reduced-motion: no-preference) {
+  h1 { animation: appear .35s ease-out backwards; }
+}
+@keyframes appear { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   header { height: auto; min-height: 0; padding-block: 64px 72px; }
   h1 { margin-block: 32px 0; }

@@ -3,13 +3,13 @@
 // No link yet? Leave out url.
 export const applications = [
   { name: 'Xpenflo', line: 'An expense tracker for Android that works offline.', url: 'https://xpenflo.vercel.app/', shot: 'xpenflo-phone.webp', color: '#ECB22E' },
-  { name: 'FunX', line: 'Party games for friends in one room, no internet needed.', shot: 'funx-phone.webp', color: '#36C5F0' },
+  { name: 'FunX', line: 'Party games for friends in one room, no internet needed.', url: 'https://funx-home.vercel.app/', shot: 'funx-phone.webp', color: '#36C5F0' },
   { name: 'MyUsiq', line: 'A music player for Android, still in progress.', shot: 'myusiq-phone.svg', color: '#2EB67D' },
 ]
 
 export const websites = [
-  { name: 'Xlernz', line: 'Learn how software really works.', url: 'https://xlernz.vercel.app', shot: 'xlernz.webp', color: '#2EB67D' },
   { name: 'Hexcuse Me', line: 'A three-minute race to steal your friends’ land.', url: 'https://hexcuse-me.sonalsai.workers.dev', shot: 'hexcuse-me.webp', color: '#ECB22E' },
+  { name: 'Xlernz', line: 'Learn how software really works.', url: 'https://xlernz.vercel.app', shot: 'xlernz.webp', color: '#2EB67D' },
   { name: 'GitQuest', line: 'Learn Git through guided practice.', url: 'https://gitquest-devlab.vercel.app', shot: 'gitquest.webp', color: '#36C5F0' },
   { name: 'GameHub', line: 'Five multiplayer games to play with friends.', url: 'https://gamehub-home.vercel.app', shot: 'gamehub.webp', color: '#E01E5A' },
   { name: 'DevDesk', line: 'An all-in-one workspace for developers.', url: 'https://devdesk.sonalsai.site', shot: 'devdesk.webp', color: '#2EB67D' },

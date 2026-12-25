@@ -1,5 +1,5 @@
-import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { SVGLoader } from 'three/addons/loaders/SVGLoader.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
@@ -84,7 +84,8 @@ function Rig() {
     if (!view.mouse && !calm) { view.tx = Math.sin(view.spin * 4) * .7; view.ty = Math.cos(view.spin * 3) * .5 }
     view.px = damp(view.px, view.tx, 4, dt)
     view.py = damp(view.py, view.ty, 4, dt)
-    view.intro = calm ? 1 : Math.min(1, view.intro + dt / 1.6)
+    view.name = calm ? 1 : Math.min(1, view.name + dt / 1.6)
+    if (view.loaded) view.intro = calm ? 1 : Math.min(1, view.intro + dt / 1.6)
     if (view.ringHover < 0 && !calm) view.spin += dt * .16
 
     // Moving the eye but keeping z = 0 fixed makes the page behave like a window into the boxes.
@@ -97,7 +98,7 @@ function Rig() {
     light.current.position.set(-380, cy + 560, 1000)
     light.current.target.position.set(0, cy, 0)
     const moving = Math.abs(view.px - view.tx) + Math.abs(view.py - view.ty) > .002
-    if (moving || view.intro < 1 || (!calm && scrollY < innerHeight)) invalidate()
+    if (moving || view.name < 1 || view.intro < 1 || (!calm && scrollY < innerHeight)) invalidate()
   }, -1)
 
   const x = size.width / 2 + 200, y = size.height / 2 + 200
@@ -111,19 +112,37 @@ function Rig() {
   )
 }
 
+// Each letter lies flat like the page's own text, then flips out into 3D, left to right.
 function Title({ box }) {
-  const geometry = useMemo(() => {
+  const group = useRef()
+  const letters = useMemo(() => {
     const { paths } = new SVGLoader().parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${title.d}"/></svg>`)
     const s = 1 / title.em, b = title.em * .008
-    return new THREE.ExtrudeGeometry(paths.flatMap(p => p.toShapes()), { depth: title.em * .2, bevelSize: b * .4, bevelThickness: b, bevelSegments: 3, curveSegments: 10 })
-      .translate(-title.width / 2, 0, -title.em * .2 - b).scale(s, s, s)
+    return paths.flatMap(p => p.toShapes()).map(shape => {
+      const geometry = new THREE.ExtrudeGeometry(shape, { depth: title.em * .2, bevelSize: b * .4, bevelThickness: b, bevelSegments: 3, curveSegments: 10 })
+        .translate(-title.width / 2, 0, -title.em * .2 - b).scale(s, s, s)
+      geometry.computeBoundingBox()
+      const at = geometry.boundingBox.getCenter(new THREE.Vector3())
+      return { geometry: geometry.translate(-at.x, -at.y, -at.z), at }
+    }).sort((a, b) => a.at.x - b.at.x)
   }, [])
+  useFrame(() => letters.forEach(({ at }, i) => {
+    const k = clamp(view.name * 2 - i / letters.length, 0, 1), hop = Math.sin(k * Math.PI)
+    const mesh = group.current.children[i], depth = clamp(k * 4, .02, 1)
+    mesh.position.set(at.x, at.y + hop * .22, at.z * depth + hop * .5)
+    mesh.rotation.x = (1 - k) ** 3 * -Math.PI * 2
+    mesh.scale.z = depth
+  }))
   const size = box.w / (title.width / title.em)
   const baseline = box.y + box.h / 2 - box.h * title.ascent / (title.ascent + title.descent)
   return (
-    <mesh geometry={geometry} position={[box.x, baseline, 0]} scale={size} castShadow receiveShadow>
-      <meshStandardMaterial color="#1A262C" roughness={.7} envMapIntensity={.35} />
-    </mesh>
+    <group ref={group} position={[box.x, baseline, 0]} scale={size}>
+      {letters.map(({ geometry }, i) => (
+        <mesh key={i} geometry={geometry} castShadow receiveShadow>
+          <meshStandardMaterial color="#1A262C" roughness={.7} envMapIntensity={.35} />
+        </mesh>
+      ))}
+    </group>
   )
 }
 
@@ -189,7 +208,7 @@ function Device({ work, i, tile, center, map, onHover }) {
     )
     const inRing = (work.phone ? .37 : .33) * (narrow ? W * .86 : R) * out
     const inTile = work.phone ? tile.h * .84 : tile.w * .74
-    g.scale.setScalar(Math.max(.001, lerp(inRing, inTile, p)))
+    g.scale.setScalar(view.loaded ? Math.max(.001, lerp(inRing, inTile, p)) : .001)
     if (s.p !== goal || (s.lift > .002 && s.lift < .998)) invalidate()
   })
 
@@ -224,15 +243,22 @@ function Device({ work, i, tile, center, map, onHover }) {
   )
 }
 
+// Loaded without useLoader, so the name can start while the pictures are still on their way.
+const maps = []
+const pictures = Promise.all(works.map((w, i) => new Promise((done, fail) => {
+  maps[i] = new THREE.TextureLoader().load(`/shots/${w.shot}`, done, undefined, fail)
+  maps[i].colorSpace = THREE.SRGBColorSpace
+})))
+
 function World({ layout, onReady, onHover }) {
-  const maps = useLoader(THREE.TextureLoader, works.map(w => `/shots/${w.shot}`))
+  const [, crash] = useState()
   const gl = useThree(s => s.gl)
   useLayoutEffect(() => {
-    for (const m of maps) { m.colorSpace = THREE.SRGBColorSpace; m.anisotropy = gl.capabilities.getMaxAnisotropy(); m.needsUpdate = true }
-    view.intro = 0
+    for (const m of maps) m.anisotropy = gl.capabilities.getMaxAnisotropy()
     wake()
-    requestAnimationFrame(() => requestAnimationFrame(onReady))
-  }, [maps])
+    requestAnimationFrame(() => requestAnimationFrame(() => { view.name = 0; onReady() }))
+    pictures.then(() => { view.loaded = true; wake() }, () => crash(() => { throw new Error('A picture did not load') }))
+  }, [])
   return (
     <>
       <Title box={layout.title} />
@@ -258,7 +284,7 @@ export default function Scene({ onReady, onHover }) {
         >
           <fog attach="fog" args={['#F3F5F6', EYE + 150, EYE + 1300]} />
           <Rig />
-          <Suspense><World layout={layout} onReady={onReady} onHover={onHover} /></Suspense>
+          <World layout={layout} onReady={onReady} onHover={onHover} />
         </Canvas>
       )}
     </div>
