@@ -85,7 +85,6 @@ function Rig() {
     view.px = damp(view.px, view.tx, 4, dt)
     view.py = damp(view.py, view.ty, 4, dt)
     view.name = calm ? 1 : Math.min(1, view.name + dt / 1.6)
-    if (view.loaded) view.intro = calm ? 1 : Math.min(1, view.intro + dt / 1.6)
     if (view.ringHover < 0 && !calm) view.spin += dt * .16
 
     // Moving the eye but keeping z = 0 fixed makes the page behave like a window into the boxes.
@@ -98,7 +97,7 @@ function Rig() {
     light.current.position.set(-380, cy + 560, 1000)
     light.current.target.position.set(0, cy, 0)
     const moving = Math.abs(view.px - view.tx) + Math.abs(view.py - view.ty) > .002
-    if (moving || view.name < 1 || view.intro < 1 || (!calm && scrollY < innerHeight)) invalidate()
+    if (moving || view.name < 1 || (!calm && scrollY < innerHeight)) invalidate()
   }, -1)
 
   const x = size.width / 2 + 200, y = size.height / 2 + 200
@@ -179,7 +178,7 @@ function open(event, i = -1) {
 
 function Device({ work, i, tile, center, map, onHover }) {
   const group = useRef()
-  const me = useRef({ p: calm ? 1 : 0, lift: 0 })
+  const me = useRef({ p: calm ? 1 : 0, lift: 0, intro: 0 })
   const { size, invalidate } = useThree()
   const kit = work.phone ? phone : win
 
@@ -190,7 +189,9 @@ function Device({ work, i, tile, center, map, onHover }) {
     const goal = calm ? 1 : clamp((scrollY / vh - .03 - late) / .5, 0, 1)
     s.p = Math.abs(goal - s.p) < .001 ? goal : damp(s.p, goal, 9, dt)
     s.lift = damp(s.lift, view.active === i || (view.ringHover === i && s.p < .3) ? 1 : 0, 9, dt)
-    const p = smootherstep(s.p, 0, 1), out = 1 - (1 - view.intro) ** 4
+    // Each work comes out as soon as its own picture is ready.
+    if (map.ready) s.intro = calm ? 1 : Math.min(1, s.intro + dt / 1.6)
+    const p = smootherstep(s.p, 0, 1), out = 1 - (1 - s.intro) ** 4
 
     const narrow = W < 700
     const R = (narrow ? W * .66 : Math.min(W * .4, vh * .61, 620)) * lerp(.35, 1, out)
@@ -211,8 +212,8 @@ function Device({ work, i, tile, center, map, onHover }) {
     )
     const inRing = (work.phone ? .37 : .33) * (narrow ? W * .86 : R) * out
     const inTile = work.phone ? tile.h * .84 : tile.w * .74
-    g.scale.setScalar(view.loaded ? Math.max(.001, lerp(inRing, inTile, p)) : .001)
-    if (s.p !== goal || (s.lift > .002 && s.lift < .998)) invalidate()
+    g.scale.setScalar(map.ready ? Math.max(.001, lerp(inRing, inTile, p)) : .001)
+    if (s.p !== goal || (map.ready && s.intro < 1) || (s.lift > .002 && s.lift < .998)) invalidate()
   })
 
   const inRing = () => me.current.p < .3 && scrollY < innerHeight / 2
@@ -247,14 +248,14 @@ function Device({ work, i, tile, center, map, onHover }) {
 }
 
 // Loaded without useLoader, so the name can start while the pictures are still on their way.
-const maps = []
-const pictures = Promise.all(works.map((w, i) => {
-  const map = maps[i] = new THREE.Texture()
+const maps = works.map(w => {
+  const map = new THREE.Texture()
   map.colorSpace = THREE.SRGBColorSpace
   const load = () => new THREE.ImageLoader().loadAsync(`/shots/${w.shot}`)
   // One more try, then that work just keeps a dark screen.
-  return load().catch(load).then(image => { map.image = image; map.needsUpdate = true }, () => {})
-}))
+  load().catch(load).then(image => { map.image = image; map.needsUpdate = true }, () => {}).then(() => { map.ready = true; wake() })
+  return map
+})
 
 function World({ layout, onReady, onHover }) {
   const gl = useThree(s => s.gl)
@@ -262,7 +263,6 @@ function World({ layout, onReady, onHover }) {
     for (const m of maps) m.anisotropy = gl.capabilities.getMaxAnisotropy()
     wake()
     requestAnimationFrame(() => requestAnimationFrame(() => { view.name = 0; onReady() }))
-    pictures.then(() => { view.loaded = true; wake() })
   }, [])
   return (
     <>
