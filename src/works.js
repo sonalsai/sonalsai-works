@@ -15,10 +15,10 @@ export const websites = [
   { name: 'GameHub', line: 'Five multiplayer games to play with friends.', url: 'https://gamehub-home.vercel.app', shot: 'gamehub.webp', color: '#E01E5A' },
   { name: 'DevDesk', line: 'An all-in-one workspace for developers.', url: 'https://devdesk.sonalsai.site', shot: 'devdesk.webp', color: '#2EB67D' },
   { name: 'SwiftDrop', line: 'Send files straight from one browser to another.', url: 'https://swift-drop-web.vercel.app', shot: 'swiftdrop.webp', color: '#E01E5A' },
+  { name: 'Guess What', line: 'Solve the mysteries hidden in short stories.', url: 'https://sonalsai-guess-what.vercel.app', shot: 'guess-what.webp', color: '#ECB22E' },
   { name: 'EazNote', line: 'Quick notes that also work offline.', url: 'https://eaz-note.vercel.app', shot: 'eaznote.webp', color: '#2EB67D' },
   { name: 'Audio Transcription', line: 'Turns speech into text as you talk.', url: 'https://audio-transcription-nu.vercel.app', shot: 'audio-transcription.webp', color: '#36C5F0' },
-  { name: 'Weather App', line: 'Check the current weather in any city.', url: 'https://check-weather-saisonal.vercel.app/', shot: 'weather.webp', color: '#ECB22E' },
-  { name: 'Guess What', line: 'Solve the mysteries hidden in short stories.', url: 'https://sonalsai-guess-what.vercel.app', shot: 'guess-what.webp', color: '#E01E5A' },
+  { name: 'Weather App', line: 'Check the current weather in any city.', url: 'https://check-weather-saisonal.vercel.app/', shot: 'weather.webp', color: '#E01E5A' },
   { name: 'Guess The Number', line: 'Guess a number from 1 to 15.', url: 'https://guess-the-magic-number.vercel.app/', shot: 'guess-the-number.webp', color: '#2EB67D' },
 ]
 
