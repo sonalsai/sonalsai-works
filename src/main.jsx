@@ -21,7 +21,7 @@ function Card({ work, i, flat }) {
   const lift = on => () => { if (on) view.active = i; else if (view.active === i) view.active = -1; wake() }
   return (
     <li>
-      <Tag className="card" href={url} onPointerEnter={lift(true)} onPointerLeave={lift(false)} onFocus={lift(true)} onBlur={lift(false)}>
+      <Tag className="card" href={url} target={url && '_blank'} onPointerEnter={lift(true)} onPointerLeave={lift(false)} onFocus={lift(true)} onBlur={lift(false)}>
         <div className="tile" data-tile style={{ '--color': color }}>
           {flat && <img src={`/shots/${shot}`} alt="" loading="lazy" />}
         </div>

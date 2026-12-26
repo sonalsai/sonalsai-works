@@ -21,7 +21,7 @@ const data = {
 // The flat gallery, for anything that reads the page without JavaScript. Same markup as Card in main.jsx.
 const card = w => {
   const tag = w.url ? 'a' : 'div'
-  return `<li><${tag} class="card"${w.url ? ` href="${w.url}"` : ''}><div class="tile" style="--color:${w.color}"><img src="/shots/${w.shot}" alt="" loading="lazy"></div><h3>${w.name}${w.url ? '' : ' <small>Link coming soon</small>'}</h3><p>${w.line}</p></${tag}></li>`
+  return `<li><${tag} class="card"${w.url ? ` href="${w.url}" target="_blank"` : ''}><div class="tile" style="--color:${w.color}"><img src="/shots/${w.shot}" alt="" loading="lazy"></div><h3>${w.name}${w.url ? '' : ' <small>Link coming soon</small>'}</h3><p>${w.line}</p></${tag}></li>`
 }
 const section = (name, list) => `<section class="${name.toLowerCase()}"><h2>${name}</h2><ul>${list.map(card).join('')}</ul></section>`
 const flat = `<header><p class="intro">Applications and websites I have made. Pick one to open it.</p><h1 style="--width:${title.width / title.em}">${title.text}</h1></header><main>${section('Applications', applications)}${section('Websites', websites)}</main>`

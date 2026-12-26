@@ -171,7 +171,7 @@ const ring = new THREE.Vector3(), slot = new THREE.Vector3()
 function open(event, i = -1) {
   if (scrollY > innerHeight / 2 || event.target.closest('.card')) return
   const url = works[view.ringHover < 0 ? i : view.ringHover]?.url
-  if (url) location.assign(url)
+  if (url) window.open(url, '_blank', 'noopener')
 }
 
 function Device({ work, i, tile, center, map, onHover }) {
