@@ -13,6 +13,7 @@ export const websites = [
   { name: 'GitQuest', line: 'Learn Git through guided practice.', url: 'https://gitquest-devlab.vercel.app', shot: 'gitquest.webp', color: '#36C5F0' },
   { name: 'GameHub', line: 'Five multiplayer games to play with friends.', url: 'https://gamehub-home.vercel.app', shot: 'gamehub.webp', color: '#E01E5A' },
   { name: 'DevDesk', line: 'An all-in-one workspace for developers.', url: 'https://devdesk.sonalsai.site', shot: 'devdesk.webp', color: '#2EB67D' },
+  { name: 'Commit Switch', line: 'Move your own commits from one GitHub account to another.', url: 'https://commit-switch.vercel.app', shot: 'commit-switch.webp', color: '#ECB22E' },
   { name: 'SwiftDrop', line: 'Send files straight from one browser to another.', url: 'https://swift-drop-web.vercel.app', shot: 'swiftdrop.webp', color: '#E01E5A' },
   { name: 'EazNote', line: 'Quick notes that also work offline.', url: 'https://eaz-note.vercel.app', shot: 'eaznote.webp', color: '#2EB67D' },
   { name: 'Audio Transcription', line: 'Turns speech into text as you talk.', url: 'https://audio-transcription-nu.vercel.app', shot: 'audio-transcription.webp', color: '#36C5F0' },

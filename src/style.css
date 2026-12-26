@@ -21,7 +21,8 @@ main { padding-bottom: 96px; display: grid; gap: 88px; }
 h2 { margin-bottom: 28px; font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); font-weight: 600; line-height: 1.12; }
 ul { padding: 0; list-style: none; display: grid; gap: 40px var(--gap); grid-template-columns: repeat(6, 1fr); }
 li { grid-column: span 2; }
-.websites li:nth-child(-n+2) { grid-column: span 3; }
+/* 12 websites: three rows of two, then two rows of three. Change the 6 if a row is left with a gap. */
+.websites li:nth-child(-n+6) { grid-column: span 3; }
 .card { display: block; color: inherit; text-decoration: none; border-radius: 20px; }
 .tile { display: grid; grid-template: 100% / 100%; place-items: center; overflow: hidden; aspect-ratio: 16 / 12; border-radius: 20px; background: var(--color); }
 .applications .tile { aspect-ratio: 1 / 1.08; }
@@ -36,10 +37,10 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; }
 
 @media (max-width: 860px) {
   .websites li { grid-column: span 3; }
-  .websites li:first-child { grid-column: span 6; }
+  .websites li:first-child:nth-last-child(odd) { grid-column: span 6; }
 }
 @media (max-width: 620px) {
-  li, .websites li, .websites li:nth-child(-n+2) { grid-column: span 6; }
+  li, .websites li:nth-child(n) { grid-column: span 6; }
   main { gap: 64px; }
 }
 /* Fades in while the 3D gets ready. Opacity only: the 3D name measures this one's position. */

@@ -167,6 +167,9 @@ function Niche({ tile, color, i }) {
 
 const ring = new THREE.Vector3(), slot = new THREE.Vector3()
 
+// Seats around the ring: neighbours in the list sit far apart, and no two works share a seat.
+const seats = works.map((_, i) => i).sort((a, b) => a * .618 % 1 - b * .618 % 1)
+
 // A click opens the work named on screen, even if it has since drifted from under the pointer.
 function open(event, i = -1) {
   if (scrollY > innerHeight / 2 || event.target.closest('.card')) return
@@ -192,7 +195,7 @@ function Device({ work, i, tile, center, map, onHover }) {
     const narrow = W < 700
     const R = (narrow ? W * .66 : Math.min(W * .4, vh * .61, 620)) * lerp(.35, 1, out)
     const tilt = narrow ? .72 : .4
-    const a = (i * 5 % works.length) / works.length * Math.PI * 2 + view.spin - (1 - out) * 2
+    const a = seats.indexOf(i) / works.length * Math.PI * 2 + view.spin - (1 - out) * 2
     ring.set(Math.sin(a) * R, -Math.cos(a) * R * Math.sin(tilt), Math.cos(a) * R * Math.cos(tilt))
     ring.x += center.x; ring.y += center.y; ring.z += s.lift * 40
     slot.set(tile.x, tile.y, (work.phone ? 20 : -30) + s.lift * 90)
