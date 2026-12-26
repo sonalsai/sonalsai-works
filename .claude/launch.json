@@ -1,1 +1,0 @@
-{"version":"0.0.1","configurations":[{"name":"site","runtimeExecutable":"npm","runtimeArgs":["run","dev","--","--host","127.0.0.1","--port","8944","--strictPort"],"port":8944}]}
