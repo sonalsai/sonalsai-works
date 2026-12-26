@@ -248,19 +248,21 @@ function Device({ work, i, tile, center, map, onHover }) {
 
 // Loaded without useLoader, so the name can start while the pictures are still on their way.
 const maps = []
-const pictures = Promise.all(works.map((w, i) => new Promise((done, fail) => {
-  maps[i] = new THREE.TextureLoader().load(`/shots/${w.shot}`, done, undefined, fail)
-  maps[i].colorSpace = THREE.SRGBColorSpace
-})))
+const pictures = Promise.all(works.map((w, i) => {
+  const map = maps[i] = new THREE.Texture()
+  map.colorSpace = THREE.SRGBColorSpace
+  const load = () => new THREE.ImageLoader().loadAsync(`/shots/${w.shot}`)
+  // One more try, then that work just keeps a dark screen.
+  return load().catch(load).then(image => { map.image = image; map.needsUpdate = true }, () => {})
+}))
 
 function World({ layout, onReady, onHover }) {
-  const [, crash] = useState()
   const gl = useThree(s => s.gl)
   useLayoutEffect(() => {
     for (const m of maps) m.anisotropy = gl.capabilities.getMaxAnisotropy()
     wake()
     requestAnimationFrame(() => requestAnimationFrame(() => { view.name = 0; onReady() }))
-    pictures.then(() => { view.loaded = true; wake() }, () => crash(() => { throw new Error('A picture did not load') }))
+    pictures.then(() => { view.loaded = true; wake() })
   }, [])
   return (
     <>
